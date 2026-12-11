@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>メディアミックス検索（本・映画・アニメ）</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>メディアミックス検索</h1>
+
+<form id="searchForm" class="search-box">
+    <input
+      id="queryInput"
+      type="text"
+      placeholder="作品名を入力（例：ONE PIECE）"
+      required
+    />
+    <input
+      id="authorInput"
+      type="text"
+      placeholder="著者名・原作者名（任意・例：尾田栄一郎）"
+    />
+    <button type="submit">検索</button>
+  </form>
+
+  <div id="status" class="status">作品名を入力すると、本・映画・アニメを新しい順に並べて表示します。</div>
+
+  <div class="grid-3">
+    <section>
+      <h2>本（新しい順）</h2>
+      <div id="bookList"></div>
+    </section>
+
+    <section>
+      <h2>映画（新しい順）</h2>
+      <div id="movieList"></div>
+    </section>
+
+    <section>
+      <h2>アニメ（新しい順）</h2>
+      <div id="animeList"></div>
+    </section>
+  </div>
+
+  <script src="config.local.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

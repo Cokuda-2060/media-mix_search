@@ -1,0 +1,224 @@
+*, /* ページ上のすべての要素を対象にする */
+*::before, /* すべての要素の直前に作られる擬似要素（::before）も対象にする */
+*::after { /* すべての要素の直後に作られる擬似要素（::after）も対象にする */
+  box-sizing: border-box; /* 幅や高さの計算に padding と border を含めて、レイアウトがはみ出しにくくする */
+}
+
+body { /* ページ全体の基本設定 */
+  font-family: system-ui, -apple-system, sans-serif; /* OS標準の読みやすいフォントを指定 */
+  max-width: 1440px; /* 3列が窮屈にならない最大幅を確保 */
+  margin: 24px auto; /* 上下24px、左右は中央寄せ */
+  padding: 0 16px; /* 画面端との左右余白 */
+  line-height: 1.5; /* 行間を少し広めにして読みやすくする */
+  color: #222; /* 基本の文字色 */
+  background: #fafafa; /* 薄いグレーの背景色 */
+  overflow-x: hidden; /* 横スクロールの発生を防止 */
+}
+
+.search-box { /* 検索フォーム全体のレイアウト */
+  display: flex; /* 入力欄とボタンを横並びにする */
+  flex-wrap: wrap; /* 画面幅が狭いときは折り返す */
+  gap: 8px; /* 要素同士の間隔 */
+  margin-bottom: 16px; /* 下のステータス行との間隔 */
+}
+
+#queryInput { /* 作品名入力欄 */
+  flex: 1.4; /* 著者名欄より少し広めの比率にする */
+  min-width: 200px; /* 折り返し時の最小幅 */
+  padding: 10px 12px; /* 内側の余白 */
+  font-size: 16px; /* 入力しやすい文字サイズ */
+  border: 1px solid #ccc; /* 枠線 */
+  border-radius: 6px; /* 角丸 */
+  background: #fff; /* 背景を白にする */
+}
+
+#authorInput { /* 著者名・原作者名入力欄（任意） */
+  flex: 1; /* 残りの幅を分配 */
+  min-width: 180px; /* 折り返し時の最小幅 */
+  padding: 10px 12px; /* 内側の余白 */
+  font-size: 15px; /* 文字サイズ */
+  border: 1px solid #ccc; /* 枠線 */
+  border-radius: 6px; /* 角丸 */
+  background: #fff; /* 背景を白にする */
+}
+
+button { /* 検索ボタン */
+  padding: 10px 18px; /* 内側の余白 */
+  font-size: 15px; /* 文字サイズ */
+  cursor: pointer; /* ホバー時に指カーソルにする */
+  border: 1px solid #2563eb; /* 青い枠線 */
+  background: #2563eb; /* 青い背景色 */
+  color: #fff; /* 白文字 */
+  border-radius: 6px; /* 角丸 */
+  white-space: nowrap; /* ボタン内の文字を折り返さない */
+}
+
+button:hover { /* ボタンにマウスを乗せたとき */
+  background: #1d4ed8; /* 少し濃い青にして押せる感を出す */
+}
+
+.status { /* 検索結果サマリー・進行状況の表示行 */
+  font-size: 14px; /* 文字サイズ */
+  color: #444; /* 少し落ち着いた文字色 */
+  margin-bottom: 16px; /* 3列グリッドとの間隔 */
+  overflow-wrap: anywhere; /* 長い文字列でも折り返してはみ出しを防ぐ */
+}
+
+.grid-3 { /* 3列レイアウト（本・映画・アニメ） */
+  display: grid; /* CSS Grid を使用 */
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* 3列を均等幅にし、子要素による列広がりを防ぐ */
+  gap: 16px; /* 列同士の間隔 */
+  align-items: start; /* 各列の高さを独立させ、上揃えにする */
+  width: 100%; /* 親幅いっぱいに広げる */
+}
+
+.grid-3 > section { /* 3列の各セクション */
+  min-width: 0; /* Grid子要素の最小幅制限を解除して折り返しを有効化 */
+}
+
+@media (max-width: 960px) { /* タブレット・スマホなど幅960px以下 */
+  .grid-3 {
+    grid-template-columns: minmax(0, 1fr); /* 1列表示に切り替える */
+  }
+}
+
+section h2 { /* 各列の見出し（「本」「映画」「アニメ」） */
+  font-size: 18px; /* 見出しサイズ */
+  margin: 0 0 12px; /* 上余白なし、下余白12px */
+  padding-bottom: 6px; /* 下線との間隔 */
+  border-bottom: 2px solid #e5e7eb; /* 区切り線 */
+  white-space: nowrap; /* 見出しが途中で不自然に改行されないようにする */
+  overflow: hidden; /* はみ出しを隠す */
+  text-overflow: ellipsis; /* 入りきらない場合は省略記号にする */
+}
+
+.card { /* 各シリーズ・作品のカード */
+  border: 1px solid #ddd; /* 薄い枠線 */
+  border-radius: 8px; /* 角丸 */
+  padding: 12px; /* 内側の余白 */
+  margin-bottom: 12px; /* カード同士の縦間隔 */
+  background: #fff; /* カード背景を白にする */
+  min-width: 0; /* 横幅はみ出し防止 */
+}
+
+.item-row { /* サムネイル＋テキストの横並び行 */
+  display: flex; /* 横並びにする */
+  gap: 10px; /* サムネイルとテキストの間隔 */
+  align-items: flex-start; /* 上端揃え */
+  min-width: 0; /* 縮小・折り返しを有効化 */
+}
+
+.item-row > div { /* 横並び行の右側テキストエリア */
+  flex: 1; /* 残りの幅を使う */
+  min-width: 0; /* 長い単語・URLでも折り返せるようにする */
+  overflow-wrap: anywhere; /* どこでも折り返し可能にする */
+}
+
+.item-row img { /* サムネイル画像 */
+  width: 56px; /* 横幅を56pxに固定 */
+  height: auto; /* 縦横比を維持 */
+  object-fit: cover; /* 枠に合わせてトリミング */
+  border-radius: 4px; /* 少し角丸にする */
+  background: #f0f0f0; /* 画像読み込み前の背景色 */
+  flex-shrink: 0; /* テキストに押されて画像が潰れないようにする */
+}
+
+.year-badge { /* 年表示バッジ */
+  display: inline-block; /* テキストと横並び */
+  font-size: 11px; /* 小さめのバッジ文字 */
+  font-weight: 600; /* やや太字 */
+  padding: 2px 8px; /* 内側余白 */
+  border-radius: 999px; /* ピル型にする */
+  background: #eff6ff; /* 薄い青背景 */
+  color: #1d4ed8; /* 青文字 */
+  margin-left: 6px; /* タイトルとの間隔 */
+  vertical-align: middle; /* 縦位置を揃える */
+  white-space: nowrap; /* バッジ内で改行しない */
+}
+
+.year-badge.unknown { /* 年不明のときのバッジ色 */
+  background: #fef9c3; /* 薄い黄色背景 */
+  color: #854d0e; /* 濃い黄土色文字 */
+}
+
+.count-badge { /* シリーズまとめ件数バッジ */
+  display: inline-block; /* テキストと横並び */
+  font-size: 11px; /* バッジ文字サイズ */
+  font-weight: 600; /* やや太字 */
+  padding: 2px 7px; /* 内側余白 */
+  border-radius: 999px; /* ピル型 */
+  background: #f3f4f6; /* 薄いグレー背景 */
+  color: #374151; /* 濃いグレー文字 */
+  margin-left: 4px; /* 前のバッジとの間隔 */
+  vertical-align: middle; /* 縦位置を揃える */
+  white-space: nowrap; /* 折り返し防止 */
+}
+
+.origin-badge { /* 「原作かも」バッジ（著者名指定時のみ表示） */
+  display: inline-block; /* テキストと横並び */
+  font-size: 11px; /* バッジ文字サイズ */
+  font-weight: 700; /* 目立たせるため太字 */
+  padding: 2px 8px; /* 内側余白 */
+  border-radius: 999px; /* ピル型 */
+  background: #fef3c7; /* 温かみのあるアンバー背景 */
+  color: #92400e; /* 濃い茶色文字 */
+  border: 1px solid #f59e0b; /* アンバー系の枠線 */
+  margin-left: 4px; /* 前のバッジとの間隔 */
+  vertical-align: middle; /* 縦位置を揃える */
+  white-space: nowrap; /* 折り返し防止 */
+}
+
+.origin-badge.mini { /* シリーズ内の巻明細行につける小さめ「原作かも」バッジ */
+  font-size: 10px; /* 明細行になじむ小さめサイズ */
+  padding: 1px 6px; /* コンパクトな余白 */
+}
+
+.meta { /* メタ情報行（著者・公開日・形式など） */
+  font-size: 12px; /* 少し小さめの文字 */
+  color: #555; /* 落ち着いたグレー */
+  margin-top: 4px; /* 上の要素との間隔 */
+}
+
+.author-line { /* シリーズカード内の著者名行 */
+  font-weight: 500; /* 少しだけ読みやすく太さをつける */
+  color: #374151; /* 視認性の高い濃いグレー */
+}
+
+.entry-author { /* 各巻の著者名がシリーズ全体と異なるときの補足表示 */
+  font-size: 11px; /* 小さめの補足文字 */
+  color: #6b7280; /* 控えめなグレー */
+}
+
+.overview { /* あらすじ・概要テキスト */
+  font-size: 12px; /* 少し小さめの文字 */
+  color: #444; /* 読みやすいダークグレー */
+  margin-top: 6px; /* 上の要素との間隔 */
+}
+
+.series-list { /* シリーズカード内の収録・関連リスト */
+  list-style: none; /* デフォルトの黒丸を消す */
+  padding: 0; /* 左パディングをリセット */
+  margin: 8px 0 0; /* 上余白8px */
+  font-size: 12px; /* リスト文字サイズ */
+  color: #333; /* 文字色 */
+}
+
+.series-list li { /* リストの各行 */
+  margin-top: 4px; /* 行同士の間隔 */
+}
+
+.entry-year { /* リスト各行の年表示 */
+  font-weight: 600; /* 年を少し強調 */
+  color: #555; /* 落ち着いたグレー */
+  margin-right: 4px; /* タイトルとの間隔 */
+}
+
+.more-entries { /* 4件目以降の折りたたみエリア */
+  margin-top: 6px; /* 上のリストとの間隔 */
+  font-size: 12px; /* 文字サイズ */
+  color: #2563eb; /* リンク風の青 */
+}
+
+.more-entries summary { /* 折りたたみの見出し（「ほか 〇 件を見る」） */
+  cursor: pointer; /* クリックできることを示すカーソル */
+}
